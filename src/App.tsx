@@ -1,15 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Sparkles, ArrowRight, Eye, Droplet, Zap, Clock, Loader2 } from 'lucide-react';
+import { Sparkles, ArrowRight, Eye, Loader2 } from 'lucide-react';
 import { useOutletContext } from 'react-router-dom';
 import { InteractiveEyeHero } from './components/InteractiveEyeHero';
+import { ProductBottle } from './components/ProductBottle';
+import { Reveal } from './components/Reveal';
 import { useStore } from './lib/store';
 import { api, type Product } from './lib/api';
-
-const iconFor = (category: string) => {
-  if (category.toLowerCase().includes('night') || category.toLowerCase().includes('sleep')) return Clock;
-  if (category.toLowerCase().includes('digital') || category.toLowerCase().includes('blue')) return Zap;
-  return Droplet;
-};
 
 const formatPrice = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
@@ -37,18 +33,24 @@ export default function App() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-blue/10 border border-brand-blue/30 text-brand-cyan text-xs font-semibold tracking-wide uppercase">
               <Sparkles className="w-3.5 h-3.5" /> Next-Gen Ophthalmic Relief
             </div>
+            <Reveal>
             <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight leading-tight">
               Advanced <br />
               <span className="text-brand-blue">Nano-Micelle</span> <br />
               Eye Therapy
             </h1>
+            </Reveal>
+            <Reveal delay={0.15}>
             <p className="text-lg text-slate-400 max-w-xl leading-relaxed">
               Patented sustained-release technology for 12-hour corneal hydration and repair.
             </p>
+            </Reveal>
+            <Reveal delay={0.3}>
             <div className="flex gap-4">
               <a href="#products" className="px-8 py-4 rounded-full bg-brand-blue text-white font-semibold shadow-lg shadow-brand-blue/25 hover:scale-105 transition-transform">Explore Catalog</a>
               <a href="#products" className="px-8 py-4 rounded-full bg-slate-900 border border-slate-700 text-slate-200 font-semibold">Clinical Data</a>
             </div>
+            </Reveal>
           </div>
           <div className="w-full">
             <InteractiveEyeHero />
@@ -68,12 +70,13 @@ export default function App() {
             <p className="text-center text-slate-400">No products available yet. Check back soon.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {featured.map((p) => {
-                const Icon = iconFor(p.category);
+              {featured.map((p, i) => {
                 return (
-                  <div key={p.id} className="p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-brand-blue/50 transition-all flex flex-col items-center text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-brand-blue/10 flex items-center justify-center text-brand-blue mb-6">
-                      <Icon className="w-8 h-8" />
+                  <Reveal key={p.id} delay={i * 0.08}>
+                  <div className="p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-brand-blue/50 transition-all flex flex-col items-center text-center h-full">
+                    <div className="w-40 h-44 mb-4 relative">
+                      <div className="absolute inset-6 rounded-full bg-brand-blue/15 blur-2xl" />
+                      <ProductBottle name={p.name} className="w-full h-full" />
                     </div>
                     <h3 className="text-2xl font-bold mb-2">{p.name}</h3>
                     <p className="text-slate-400 text-sm mb-6 flex-grow">{p.description}</p>
@@ -93,6 +96,7 @@ export default function App() {
                         {user ? 'Add to Cart' : 'Sign in to Order'}
                     </button>
                   </div>
+                  </Reveal>
                 );
               })}
             </div>

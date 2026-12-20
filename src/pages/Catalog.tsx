@@ -1,14 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Droplet, Clock, Zap, Loader2, Package } from 'lucide-react';
+import { Loader2, Package } from 'lucide-react';
 import { useOutletContext } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { api, type Product } from '../lib/api';
-
-const iconFor = (category: string) => {
-  if (category.toLowerCase().includes('night') || category.toLowerCase().includes('sleep')) return Clock;
-  if (category.toLowerCase().includes('digital') || category.toLowerCase().includes('blue')) return Zap;
-  return Droplet;
-};
+import { ProductBottle } from '../components/ProductBottle';
+import { Reveal } from '../components/Reveal';
 
 const formatPrice = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
@@ -40,10 +36,10 @@ export function Catalog() {
         <p className="text-center text-slate-400">No products available yet. Check back soon.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {products.map((item) => {
-            const Icon = iconFor(item.category);
+          {products.map((item, i) => {
             return (
-              <div key={item.id} className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-brand-blue/50 transition-all">
+              <Reveal key={item.id} delay={(i % 2) * 0.08}>
+              <div className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-brand-blue/50 transition-all h-full">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold px-3 py-1 rounded-full bg-brand-blue/10 text-brand-cyan uppercase tracking-wider">{item.category}</span>
@@ -56,8 +52,9 @@ export function Catalog() {
                     )}
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue shrink-0">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-28 h-32 shrink-0 relative">
+                      <div className="absolute inset-4 rounded-full bg-brand-blue/15 blur-xl" />
+                      <ProductBottle name={item.name} className="w-full h-full" />
                     </div>
                     <div>
                       <h3 className="text-2xl font-bold text-white">{item.name}</h3>
@@ -88,6 +85,7 @@ export function Catalog() {
                   </button>
                 </div>
               </div>
+              </Reveal>
             );
           })}
         </div>
