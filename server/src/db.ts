@@ -78,11 +78,11 @@ export function seedDatabase() {
     const passwordHash = bcrypt.hashSync('Naresh@15', 10);
     db.prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)').run(
       'Admin',
-      'admin@dwarkamedicalagencies.com',
+      'k.naresh9619@gmail.com',
       passwordHash,
       'admin'
     );
-    console.log('Seeded admin user: admin@dwarkamedicalagencies.com / Naresh@15');
+    console.log('Seeded admin user: k.naresh9619@gmail.com / Naresh@15');
   }
 
   const productCount = (db.prepare('SELECT COUNT(*) AS c FROM products').get() as { c: number }).c;
