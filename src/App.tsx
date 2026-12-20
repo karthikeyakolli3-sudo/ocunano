@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, ArrowRight, Eye, Loader2 } from 'lucide-react';
 import { useOutletContext } from 'react-router-dom';
-import { InteractiveEyeHero } from './components/InteractiveEyeHero';
+import { AnatomicalEye } from './components/AnatomicalEye';
 import { ProductBottle } from './components/ProductBottle';
 import { Reveal } from './components/Reveal';
 import { useStore } from './lib/store';
@@ -53,7 +53,7 @@ export default function App() {
             </Reveal>
           </div>
           <div className="w-full">
-            <InteractiveEyeHero />
+            <AnatomicalEye />
           </div>
         </div>
       </section>
