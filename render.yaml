@@ -52,5 +52,4 @@ services:
         fromService:
           type: web
           name: ocunano-backend
-          envVarKey: RENDER_EXTERNAL_URL
           property: host
