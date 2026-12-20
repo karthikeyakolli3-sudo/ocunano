@@ -1,0 +1,33 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Layout } from './layout/Layout';
+import App from './App';
+import { Catalog } from './pages/Catalog';
+import { About } from './pages/About';
+import { Contact } from './pages/Contact';
+import { PrivacyPolicy, TermsOfService, FdaCompliance } from './pages/Legal';
+import { Cart } from './pages/Cart';
+import { Checkout, OrderSuccess } from './pages/Checkout';
+import { Admin } from './pages/Admin';
+
+export default function Router() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<App />} />
+          <Route path="catalog" element={<Catalog />} />
+          <Route path="about" element={<About />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="privacy" element={<PrivacyPolicy />} />
+          <Route path="terms" element={<TermsOfService />} />
+          <Route path="fda-compliance" element={<FdaCompliance />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="checkout" element={<Checkout />} />
+          <Route path="order-success/:id" element={<OrderSuccess />} />
+          <Route path="admin" element={<Admin />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
