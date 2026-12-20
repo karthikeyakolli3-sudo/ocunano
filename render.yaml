@@ -45,10 +45,8 @@ services:
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     envVars:
-      # Render injects the backend host (e.g. ocunano-backend.onrender.com);
-      # src/lib/api.ts normalizes it to https://<host>/api at build time.
+      # Baked into the frontend bundle at build time (src/lib/api.ts).
+      # Hardcoded because Render's fromService/property:host resolved to
+      # just the service name instead of the full .onrender.com domain.
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: ocunano-backend
-          property: host
+        value: https://ocunano-backend.onrender.com/api
