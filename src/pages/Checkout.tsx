@@ -72,7 +72,7 @@ export function Checkout() {
             clearCart();
             navigate(`/order-success/${res.order.id}`);
           },
-          theme: { color: '#698BE0' },
+          theme: { color: '#b15f2c' },
         });
         rzp.open();
         setLoading(false);
@@ -87,8 +87,8 @@ export function Checkout() {
     }
   };
 
-  const inputCls = "w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors";
-  const labelCls = "block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2";
+  const inputCls = "w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-4 py-3 text-brand-sage placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors";
+  const labelCls = "block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2";
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-16">
@@ -153,16 +153,16 @@ export function Checkout() {
             <h2 className="text-xl font-bold">Order Summary</h2>
             <div className="space-y-2 text-sm max-h-64 overflow-y-auto">
               {cart.map((l) => (
-                <div key={l.productId} className="flex justify-between text-slate-400">
+                <div key={l.productId} className="flex justify-between text-slate-500">
                   <span className="truncate pr-4">{l.name} × {l.quantity}</span>
                   <span>{formatPrice(l.price * l.quantity)}</span>
                 </div>
               ))}
             </div>
             <div className="border-t border-slate-800 pt-4 space-y-2 text-sm">
-              <div className="flex justify-between text-slate-400"><span>Subtotal</span><span>{formatPrice(cartTotal)}</span></div>
-              <div className="flex justify-between text-slate-400"><span>Shipping</span><span>{formatPrice(49)}</span></div>
-              <div className="flex justify-between text-white font-bold text-lg"><span>Total</span><span>{formatPrice(cartTotal + 49)}</span></div>
+              <div className="flex justify-between text-slate-500"><span>Subtotal</span><span>{formatPrice(cartTotal)}</span></div>
+              <div className="flex justify-between text-slate-500"><span>Shipping</span><span>{formatPrice(49)}</span></div>
+              <div className="flex justify-between text-brand-sage font-bold text-lg"><span>Total</span><span>{formatPrice(cartTotal + 49)}</span></div>
             </div>
           </div>
         </div>
@@ -179,7 +179,7 @@ export function OrderSuccess() {
         <CheckCircle2 className="w-10 h-10 text-brand-blue" />
       </div>
       <h1 className="text-3xl font-bold">Order Confirmed</h1>
-      <p className="text-slate-400 max-w-md mx-auto">
+      <p className="text-slate-500 max-w-md mx-auto">
         Thank you for your order{cart.length > 0 ? ` (${cart.length} item${cart.length === 1 ? '' : 's'}, ${formatPrice(cartTotal + 49)})` : ''}.
         A confirmation email has been sent to your inbox.
       </p>

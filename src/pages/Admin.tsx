@@ -113,7 +113,7 @@ export function Admin() {
     await load();
   };
 
-  const inputCls = "w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors text-sm";
+  const inputCls = "w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-4 py-2.5 text-brand-sage placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors text-sm";
   const labelCls = "block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5";
 
   const tabs: { key: Tab; label: string; icon: React.ReactNode }[] = [
@@ -149,7 +149,7 @@ export function Admin() {
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap ${
-              tab === t.key ? 'bg-brand-blue text-white' : 'bg-slate-900/60 border border-slate-800 text-slate-400 hover:text-white'
+              tab === t.key ? 'bg-brand-blue text-white' : 'bg-slate-900/60 border border-slate-800 text-slate-500 hover:text-brand-sage'
             }`}
           >
             {t.icon} {t.label}

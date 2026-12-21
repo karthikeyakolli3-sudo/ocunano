@@ -36,7 +36,7 @@ export function IntroLoader({ onComplete }: { onComplete: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-dark"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0a0a0a]"
       initial={{ y: 0 }}
       animate={{ y: phase === 'exit' ? '-100%' : 0 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}

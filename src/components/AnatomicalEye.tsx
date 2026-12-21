@@ -497,7 +497,7 @@ function StructureLabel({ id, position, active }: { id: StructureId; position: [
       <div className={`px-2 py-1 rounded-md text-[10px] font-semibold whitespace-nowrap border shadow-lg transition-all ${
         active
           ? 'bg-brand-blue text-white border-brand-cyan'
-          : 'bg-slate-900/80 text-slate-200 border-slate-600/50'
+          : 'bg-[#0f172a]/80 text-[#e2e8f0] border-[#475569]/50'
       }`}>
         {info.name}
       </div>
@@ -568,14 +568,14 @@ export function AnatomicalEye() {
   const info = selected ? STRUCTURES[selected] : null;
 
   return (
-    <div className="relative w-full h-[640px] flex flex-col bg-slate-950 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden">
+    <div className="relative w-full h-[640px] flex flex-col bg-[#020617] rounded-3xl border border-[#1e293b] shadow-2xl overflow-hidden">
       {/* ===== Header bar ===== */}
-      <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 py-2.5 bg-slate-900/80 backdrop-blur-md border-b border-slate-800/60">
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-          <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+      <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 py-2.5 bg-[#0f172a]/80 backdrop-blur-md border-b border-[#1e293b]/60">
+        <div className="flex items-center gap-2 text-xs font-medium text-[#cbd5e1]">
+          <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse"></span>
           Interactive Ophthalmic Anatomy — Anterior & Posterior Chambers
         </div>
-        <button onClick={resetCamera} className="text-[11px] px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition-colors">
+        <button onClick={resetCamera} className="text-[11px] px-3 py-1.5 rounded-full bg-[#1e293b] hover:bg-[#334155] border border-[#334155] text-[#e2e8f0] transition-colors">
           Reset Camera
         </button>
       </div>
@@ -642,7 +642,7 @@ export function AnatomicalEye() {
               className={`text-[10px] px-2.5 py-1 rounded-full border transition-colors ${
                 cameraPreset === p.id
                   ? 'bg-brand-blue text-white border-brand-cyan'
-                  : 'bg-slate-900/70 text-slate-300 border-slate-700/60 hover:bg-slate-800'
+                  : 'bg-[#0f172a]/70 text-[#cbd5e1] border-[#334155]/60 hover:bg-[#1e293b]'
               }`}
             >
               {p.name}
@@ -652,7 +652,7 @@ export function AnatomicalEye() {
       </div>
 
       {/* ===== Bottom control panel ===== */}
-      <div className="absolute bottom-0 inset-x-0 z-30 bg-slate-900/85 backdrop-blur-md border-t border-slate-800/60 px-4 py-3">
+      <div className="absolute bottom-0 inset-x-0 z-30 bg-[#0f172a]/85 backdrop-blur-md border-t border-[#1e293b]/60 px-4 py-3">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {/* Info panel */}
           <div className="flex-1 min-w-[220px]">
@@ -662,11 +662,11 @@ export function AnatomicalEye() {
                   <span className="w-2.5 h-2.5 rounded-full" style={{ background: info.color }}></span>
                   <span className="text-sm font-semibold text-white">{info.name}</span>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">{info.function}</p>
-                <p className="text-[10px] text-brand-cyan mt-0.5 leading-snug">Clinical: {info.clinical}</p>
+                <p className="text-[11px] text-[#94a3b8] mt-0.5 leading-snug">{info.function}</p>
+                <p className="text-[10px] text-[#38BDF8] mt-0.5 leading-snug">Clinical: {info.clinical}</p>
               </div>
             ) : (
-              <p className="text-xs text-slate-400">Click any anatomical structure to view its function & clinical significance.</p>
+              <p className="text-xs text-[#94a3b8]">Click any anatomical structure to view its function & clinical significance.</p>
             )}
           </div>
 
@@ -696,7 +696,7 @@ export function AnatomicalEye() {
               (Object.keys(STRUCTURES) as StructureId[]).forEach((k) => { all[k] = !allOn; });
               setShowStructures(all);
             }}
-            className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition-colors"
+            className="text-[10px] px-2 py-0.5 rounded bg-[#1e293b] text-[#cbd5e1] border border-[#334155] hover:bg-[#334155] transition-colors"
           >
             {allOn ? 'Hide All' : 'Show All'}
           </button>
@@ -706,8 +706,8 @@ export function AnatomicalEye() {
               onClick={() => toggleStructure(id)}
               className={`text-[10px] px-2 py-0.5 rounded border transition-colors ${
                 showStructures[id]
-                  ? 'bg-slate-800 text-slate-200 border-slate-600'
-                  : 'bg-transparent text-slate-500 border-slate-800 line-through'
+                  ? 'bg-[#1e293b] text-[#e2e8f0] border-[#475569]'
+                  : 'bg-transparent text-[#64748b] border-[#1e293b] line-through'
               }`}
             >
               {STRUCTURES[id].name}
@@ -730,10 +730,10 @@ function Toggle({ label, active, onClick }: { label: string; active: boolean; on
       className={`flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full border transition-colors ${
         active
           ? 'bg-brand-blue/15 text-brand-cyan border-brand-cyan/40'
-          : 'bg-slate-800/60 text-slate-400 border-slate-700/60 hover:text-slate-200'
+          : 'bg-[#1e293b]/60 text-[#94a3b8] border-[#334155]/60 hover:text-[#e2e8f0]'
       }`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-brand-cyan' : 'bg-slate-600'}`}></span>
+      <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-brand-cyan' : 'bg-[#475569]'}`}></span>
       {label}
     </button>
   );

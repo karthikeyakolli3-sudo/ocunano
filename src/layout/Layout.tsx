@@ -34,7 +34,7 @@ export function Layout() {
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-blue to-brand-cyan flex items-center justify-center shadow-lg shadow-brand-blue/30">
               <Eye className="w-6 h-6 text-white" />
             </div>
-            <span className="font-bold text-2xl tracking-tight text-white">
+            <span className="font-bold text-2xl tracking-tight text-brand-sage">
               Ocu<span className="text-brand-blue">Nano</span>
             </span>
           </Link>
@@ -57,7 +57,7 @@ export function Layout() {
           <div className="hidden md:flex items-center gap-4">
             <Link
               to="/cart"
-              className="relative p-2.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors"
+              className="relative p-2.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-brand-sage transition-colors"
               aria-label="Cart"
             >
               <ShoppingCart className="w-5 h-5" />
@@ -70,7 +70,7 @@ export function Layout() {
             {user?.role === 'admin' && (
               <Link
                 to="/admin"
-                className="p-2.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors"
+                className="p-2.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-brand-sage transition-colors"
                 aria-label="Admin panel"
               >
                 <ShieldCheck className="w-5 h-5" />
@@ -81,7 +81,7 @@ export function Layout() {
               className="relative group overflow-hidden rounded-full p-[1px]"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-brand-blue to-brand-cyan rounded-full"></span>
-              <span className="relative px-6 py-2.5 rounded-full bg-brand-dark text-white font-medium text-sm transition-all group-hover:bg-opacity-90">
+              <span className="relative px-6 py-2.5 rounded-full bg-[#0a0a0a] text-white font-medium text-sm transition-all group-hover:bg-opacity-90">
                 {user ? `Sign Out (${user.name.split(' ')[0]})` : 'Sign In'}
               </span>
             </button>
@@ -118,7 +118,7 @@ export function Layout() {
             <Link
               to="/cart"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3 rounded-xl bg-slate-800 text-white font-medium flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-slate-800 text-brand-sage font-medium flex items-center justify-center gap-2"
             >
               <ShoppingCart className="w-5 h-5" /> Cart ({cartCount})
             </Link>
@@ -137,7 +137,7 @@ export function Layout() {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Eye className="w-5 h-5 text-brand-blue" />
-              <span className="font-bold text-lg text-white">OcuNano Labs</span>
+              <span className="font-bold text-lg text-brand-sage">OcuNano Labs</span>
             </div>
             <p className="text-slate-400 text-sm">
                 DOOR NO : 103-7-114 , BESIDE RAJAVOLU AMG HOSPITAL , RAJAMAHENDRAVARAM RURAL, EAST GODAVARI ,533124
@@ -148,7 +148,7 @@ export function Layout() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
+            <h4 className="font-semibold text-brand-sage mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm text-slate-400">
               {navLinks.map((link) => (
                 <li key={link.path}>
@@ -159,7 +159,7 @@ export function Layout() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Clinical & Legal</h4>
+            <h4 className="font-semibold text-brand-sage mb-4">Clinical & Legal</h4>
             <ul className="space-y-2 text-sm text-slate-400">
               <li><Link to="/privacy" className="hover:text-brand-blue transition-colors">Privacy Policy</Link></li>
               <li><Link to="/terms" className="hover:text-brand-blue transition-colors">Terms of Service</Link></li>
@@ -168,13 +168,13 @@ export function Layout() {
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-semibold text-white">Newsletter & Updates</h4>
+            <h4 className="font-semibold text-brand-sage">Newsletter & Updates</h4>
             <p className="text-slate-400 text-sm">Subscribe for clinical whitepapers and product drops.</p>
             <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed successfully!'); }} className="flex gap-2">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-blue flex-grow"
+                className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-brand-sage placeholder-slate-500 focus:outline-none focus:border-brand-blue flex-grow"
                 required
               />
               <button type="submit" className="px-4 py-2.5 rounded-xl bg-brand-blue text-white font-medium text-sm hover:bg-brand-blue/90">

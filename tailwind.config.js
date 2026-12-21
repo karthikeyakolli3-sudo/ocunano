@@ -8,16 +8,30 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          blue: "#698BE0",
-          cyan: "#38BDF8",
-          dark: "#030712",
-          card: "#0F172A",
-          accent: "#22D3EE"
+          blue: "#b15f2c",
+          cyan: "#c97a4a",
+          dark: "#f1f0ee",
+          card: "#ffffff",
+          accent: "#b15f2c",
+          sage: "#8A9A7B"
+        },
+        slate: {
+          50: "#020617",
+          100: "#0f172a",
+          200: "#1e293b",
+          300: "#334155",
+          400: "#475569",
+          500: "#64748b",
+          600: "#94a3b8",
+          700: "#cbd5e1",
+          800: "#e2e8f0",
+          900: "#f1f5f9",
+          950: "#f8fafc"
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['InterBold', 'sans-serif'],
+        sans: ['Onest', 'sans-serif'],
+        display: ['Onest', 'sans-serif'],
       }
     },
   },

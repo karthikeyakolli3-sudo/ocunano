@@ -42,13 +42,13 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
       <div className="relative w-full max-w-md p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl shadow-brand-blue/10">
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-full bg-slate-800 text-slate-400 hover:text-white transition-colors"
+          className="absolute top-6 right-6 p-2 rounded-full bg-slate-800 text-slate-400 hover:text-brand-sage transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="mb-8">
-          <h3 className="text-2xl font-bold text-white mb-2">
+          <h3 className="text-2xl font-bold text-brand-sage mb-2">
             {isLogin ? 'Welcome Back' : 'Create Account'}
           </h3>
           <p className="text-slate-400 text-sm">
@@ -73,7 +73,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Dr. Alex Rivera"
-                  className="w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-12 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors"
+                  className="w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-12 py-3.5 text-brand-sage placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors"
                   required={!isLogin}
                 />
               </div>
@@ -89,7 +89,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@medical.com"
-                className="w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-12 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors"
+                className="w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-12 py-3.5 text-brand-sage placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors"
                 required
               />
             </div>
@@ -104,7 +104,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-12 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors"
+                className="w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-12 py-3.5 text-brand-sage placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors"
                 required
               />
             </div>

@@ -15,7 +15,7 @@ export function Cart() {
           <ShoppingBag className="w-10 h-10 text-slate-500" />
         </div>
         <h1 className="text-3xl font-bold">Your cart is empty</h1>
-        <p className="text-slate-400">Browse the catalog to add clinical products.</p>
+        <p className="text-slate-500">Browse the catalog to add clinical products.</p>
         <Link to="/catalog" className="inline-block px-8 py-4 rounded-full bg-brand-blue text-white font-semibold hover:bg-brand-blue/90 transition-colors">
           Browse Catalog
         </Link>
@@ -27,7 +27,7 @@ export function Cart() {
     <div className="max-w-7xl mx-auto px-6 py-16">
       <div className="flex items-center justify-between mb-12">
         <h1 className="text-4xl font-extrabold tracking-tight">Your Cart</h1>
-        <button onClick={clearCart} className="text-sm text-slate-400 hover:text-red-400 transition-colors">
+        <button onClick={clearCart} className="text-sm text-slate-500 hover:text-red-400 transition-colors">
           Clear cart
         </button>
       </div>
@@ -83,7 +83,7 @@ export function Cart() {
               </div>
               <div className="flex justify-between text-slate-400">
                 <span>Total</span>
-                <span className="text-white font-bold text-lg">{formatPrice(cartTotal + 49)}</span>
+                <span className="text-brand-sage font-bold text-lg">{formatPrice(cartTotal + 49)}</span>
               </div>
             </div>
             <Link

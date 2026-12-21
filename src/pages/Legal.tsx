@@ -14,14 +14,14 @@ function LegalShell({ title, subtitle, updated, sections }: { title: string; sub
       <div className="space-y-8">
         {sections.map((s) => (
           <section key={s.heading} className="p-8 rounded-3xl bg-slate-900/50 border border-slate-800 space-y-3">
-            <h2 className="text-xl font-bold text-white">{s.heading}</h2>
+            <h2 className="text-xl font-bold text-brand-sage">{s.heading}</h2>
             <div className="text-slate-400 leading-relaxed space-y-3">{s.body}</div>
           </section>
         ))}
       </div>
 
       <div className="p-8 rounded-3xl bg-brand-blue/10 border border-brand-blue/20 space-y-2">
-        <p className="font-semibold text-white">Questions about this policy?</p>
+        <p className="font-semibold text-brand-sage">Questions about this policy?</p>
         <p className="text-slate-300 text-sm">
           Contact Dwaraka Medical Agencies at{' '}
           <a href="mailto:k.naresh9619@gmail.com" className="text-brand-blue hover:underline">
