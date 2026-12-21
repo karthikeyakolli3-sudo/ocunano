@@ -1,22 +1,11 @@
-# Dependencies
+.env
 node_modules/
-
-# Build output
 dist/
 server/dist/
-
-# Local database (seeded at runtime)
-server/data/*.db
-server/data/*.db-*
-
-# Environment / secrets (values set as Render env vars instead)
-.env
-server/.env
-
-# Design tool state
-.impeccable/
-
-# Misc
-.DS_Store
 *.log
-npm-debug.log*
+server/data/ocunano.db
+server/data/ocunano.db-shm
+server/data/ocunano.db-wal
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal

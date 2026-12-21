@@ -1,16 +1,14 @@
-# Render Blueprint — deploys backend (web service) + frontend (static site) together.
-# Create from Render dashboard: New -> Blueprint -> connect the GitHub repo (ocunano).
-# After creation, the frontend is at https://ocunano-frontend.onrender.com
-# and the API at https://ocunano-backend.onrender.com/api
+# Render Blueprint — deploys frontend with SPA fallback on same service as backend.
+# Combined service serves both the API and frontend static files with proper SPA routing.
+# Frontend + API at https://ocunano.onrender.com
 
 services:
-  # ---- Backend API (Express + SQLite) ----
   - type: web
-    name: ocunano-backend
+    name: ocunano
     runtime: node
-    rootDir: server
-    buildCommand: npm install && npm run build
-    startCommand: npm start
+    rootDir: .
+    buildCommand: npm install && cd server && npm install && npm run build && cd .. && npm run build
+    startCommand: cd server && node dist/index.js
     healthCheckPath: /api/health
     plan: free
     envVars:
@@ -36,17 +34,5 @@ services:
         value: Dwaraka Medical Agencies <k.naresh9619@gmail.com>
       - key: CONTACT_RECIPIENT
         value: k.naresh9619@gmail.com
-
-  # ---- Frontend (Vite static site) ----
-  - type: web
-    name: ocunano-frontend
-    runtime: static
-    rootDir: .
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    envVars:
-      # Baked into the frontend bundle at build time (src/lib/api.ts).
-      # Hardcoded because Render's fromService/property:host resolved to
-      # just the service name instead of the full .onrender.com domain.
       - key: VITE_API_URL
-        value: https://ocunano-backend.onrender.com/api
+        value: https://ocunano.onrender.com/api
