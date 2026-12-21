@@ -50,3 +50,5 @@ services:
       # just the service name instead of the full .onrender.com domain.
       - key: VITE_API_URL
         value: https://ocunano-backend.onrender.com/api
+      - key: BASE_URL
+        value: ''
