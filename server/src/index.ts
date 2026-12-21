@@ -31,6 +31,6 @@ app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-app.listen(PORT, () => {
-  console.log(`OcuNano API listening on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`OcuNano API listening on http://0.0.0.0:${PORT}`);
 });

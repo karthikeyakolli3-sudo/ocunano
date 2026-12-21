@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, ArrowRight, Eye, Loader2 } from 'lucide-react';
-import { useOutletContext } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { AnatomicalEye } from './components/AnatomicalEye';
 import { ProductBottle } from './components/ProductBottle';
 import { Reveal } from './components/Reveal';
@@ -88,6 +88,7 @@ export default function App() {
               {featured.map((p, i) => {
                 return (
                   <Reveal key={p.id} delay={i * 0.08}>
+                  <Link to={`/products/${p.slug}`} className="block">
                   <div className="p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-brand-blue/50 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand-blue/10 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col items-center text-center h-full">
                     <div className="w-40 h-44 mb-4 relative">
                       <div className="absolute inset-6 rounded-full bg-brand-blue/15 blur-2xl" />
@@ -111,6 +112,7 @@ export default function App() {
                         {user ? 'Add to Cart' : 'Sign in to Order'}
                     </button>
                   </div>
+                  </Link>
                   </Reveal>
                 );
               })}
