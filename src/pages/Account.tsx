@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useStore } from '../lib/store';
 import { api, type Order } from '../lib/api';
 
@@ -31,15 +31,20 @@ export function Account() {
     };
   }, []);
 
+  const setIsAuthOpen = useOutletContext<{ setIsAuthOpen: (open: boolean) => void }>().setIsAuthOpen;
+
   if (!user) {
     return (
       <div className="max-w-7xl mx-auto px-6 py-16">
         <h1 className="text-4xl font-extrabold tracking-tight mb-8">Sign in to access your account</h1>
         <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-8 max-w-md mx-auto">
           <p className="text-slate-500 text-sm mb-6">Please sign in to view your account details, orders, and profile.</p>
-          <Link to="/login" className="w-full py-3 rounded-xl bg-brand-blue text-white font-semibold hover:bg-brand-blue/90 transition-colors">
+          <button
+            onClick={() => setIsAuthOpen(true)}
+            className="w-full py-3 rounded-xl bg-brand-blue text-white font-semibold hover:bg-brand-blue/90 transition-colors"
+          >
             Sign In
-          </Link>
+          </button>
         </div>
       </div>
     );
