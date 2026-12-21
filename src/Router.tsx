@@ -17,6 +17,7 @@ import { ResetPassword } from './pages/ResetPassword';
 import { ReviewsPage } from './pages/ReviewsPage';
 import { WishlistPage } from './pages/WishlistPage';
 import { OrderTracking } from './pages/OrderTracking';
+import { VerifyEmail } from './pages/VerifyEmail';
 
 export default function Router() {
   return (
@@ -42,6 +43,7 @@ export default function Router() {
           <Route path="reviews" element={<ReviewsPage />} />
           <Route path="wishlist" element={<WishlistPage />} />
           <Route path="order-tracking" element={<OrderTracking />} />
+          <Route path="verify-email" element={<VerifyEmail />} />
         </Route>
       </Routes>
     </BrowserRouter>

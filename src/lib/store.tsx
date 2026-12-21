@@ -76,9 +76,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const register = useCallback(async (name: string, email: string, password: string) => {
-    const res = await api.auth.register({ name, email, password });
-    setToken(res.token);
-    setUser(res.user);
+    // Register no longer returns a token — the user must verify their email first.
+    await api.auth.register({ name, email, password });
   }, []);
 
   const forgotPassword = useCallback(async (email: string) => {

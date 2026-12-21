@@ -121,13 +121,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 export const api = {
   auth: {
     register: (body: { name: string; email: string; password: string }) =>
-      request<{ token: string; user: User }>('/auth/register', { method: 'POST', body: JSON.stringify(body) }),
+      request<{ message: string; email: string }>('/auth/register', { method: 'POST', body: JSON.stringify(body) }),
     login: (body: { email: string; password: string }) =>
       request<{ token: string; user: User }>('/auth/login', { method: 'POST', body: JSON.stringify(body) }),
     me: () => request<{ user: User }>('/auth/me'),
     forgotPassword: (email: string) => request<{ ok: boolean }>('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
     resetPassword: (body: { token: string; password: string }) =>
-      request<{ ok: boolean }>('/auth/reset-password', { method: 'POST', body: JSON.stringify(body) })
+      request<{ ok: boolean }>('/auth/reset-password', { method: 'POST', body: JSON.stringify(body) }),
+    verifyEmail: (token: string) => request<{ ok: boolean }>(`/auth/verify/${encodeURIComponent(token)}`, { method: 'GET' })
   },
   products: {
     list: () => request<Product[]>('/products'),

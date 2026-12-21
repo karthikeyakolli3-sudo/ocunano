@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { db } from '../db.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
 
@@ -29,6 +30,15 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
   }
   try {
     const payload = jwt.verify(header.slice(7), JWT_SECRET) as AuthUser;
+    const row = db.prepare('SELECT email_verified FROM users WHERE id = ?').get(payload.id) as
+      | { email_verified: number }
+      | undefined;
+    if (!row) {
+      return res.status(401).json({ error: 'User not found' });
+    }
+    if (!row.email_verified) {
+      return res.status(403).json({ error: 'Please verify your email address before signing in.' });
+    }
     req.user = payload;
     next();
   } catch {

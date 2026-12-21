@@ -67,6 +67,24 @@ export async function sendContactMessage(
   }
 }
 
+export async function sendVerificationEmail(to: string, token: string, baseUrl: string) {
+  const t = getTransporter();
+  if (!t) return;
+  const from = process.env.EMAIL_FROM || 'Dwaraka Medical Agencies <no-reply@dwarkamedicalagencies.com>';
+  const verifyUrl = `${baseUrl.replace(/\/$/, '')}/verify-email?token=${token}`;
+  // Best-effort: a bad/missing SMTP config must never fail registration or crash the server.
+  try {
+    await t.sendMail({
+      from,
+      to,
+      subject: 'Verify your email — Dwaraka Medical Agencies',
+      text: `Welcome to Dwaraka Medical Agencies!\n\nPlease verify your email address by clicking the link below:\n\n${verifyUrl}\n\nThis link expires in 24 hours. If you didn't create this account, you can safely ignore this email.\n\n— Dwaraka Medical Agencies`
+    });
+  } catch (e) {
+    console.error(`[email] Failed to send verification email to ${to}:`, e instanceof Error ? e.message : e);
+  }
+}
+
 export async function sendPasswordReset(to: string, token: string, baseUrl: string) {
   const t = getTransporter();
   if (!t) return;

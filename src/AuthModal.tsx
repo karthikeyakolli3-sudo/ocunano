@@ -15,6 +15,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [verifying, setVerifying] = useState(false);
 
   if (!isOpen) return null;
 
@@ -26,10 +27,11 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
     try {
       if (isLogin) {
         await login(email, password);
+        onClose();
       } else {
         await register(name, email, password);
+        setVerifying(true);
       }
-      onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
@@ -62,7 +64,15 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {verifying && (
+          <div className="mb-4 px-4 py-4 rounded-xl bg-brand-sage/10 border border-brand-sage/30 text-brand-sage text-sm text-center">
+            <strong>Account created!</strong> We’ve sent a verification email to <strong>{email}</strong>. Please verify your email before signing in.
+          </div>
+        )}
+
+        {!verifying && (
+          <>
+          <form onSubmit={handleSubmit} className="space-y-4">
           {!isLogin && (
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Full Name</label>
@@ -129,6 +139,8 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
             {isLogin ? 'Sign Up' : 'Sign In'}
           </button>
         </div>
+          </>
+        )}
       </div>
     </div>
   );
