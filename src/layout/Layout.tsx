@@ -15,6 +15,7 @@ export function Layout() {
     { name: 'Catalog & Pricing', path: '/catalog' },
     { name: 'About Us', path: '/about' },
     { name: 'Contact', path: '/contact' },
+    { name: 'Eye Care Guide', path: '/eye-care-guide' },
     ...(user?.role === 'admin' ? [{ name: 'Admin', path: '/admin' }] : []),
   ];
 

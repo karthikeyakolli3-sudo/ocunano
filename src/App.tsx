@@ -63,7 +63,7 @@ export default function App() {
             <Reveal delay={introDone ? 0.6 : 0.3}>
             <div className="flex gap-4">
               <a href="#products" className="px-8 py-4 rounded-full bg-brand-blue text-white font-semibold shadow-lg shadow-brand-blue/25 transition-transform duration-300 hover:scale-[1.04]">Explore Catalog</a>
-              <a href="#products" className="px-8 py-4 rounded-full bg-slate-900 border border-slate-700 text-slate-600 font-semibold transition-transform duration-300 hover:scale-[1.04]">Clinical Data</a>
+              <a href="/eye-care-guide" className="px-8 py-4 rounded-full bg-slate-900 border border-slate-700 text-slate-600 font-semibold transition-transform duration-300 hover:scale-[1.04]">Clinical Data</a>
             </div>
             </Reveal>
           </div>

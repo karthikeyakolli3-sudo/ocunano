@@ -5,6 +5,7 @@ import App from './App';
 import { Catalog } from './pages/Catalog';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
+import { EyeCareGuide } from './pages/EyeCareGuide';
 import { PrivacyPolicy, TermsOfService, FdaCompliance } from './pages/Legal';
 import { Cart } from './pages/Cart';
 import { Checkout, OrderSuccess } from './pages/Checkout';
@@ -19,6 +20,7 @@ export default function Router() {
           <Route path="catalog" element={<Catalog />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="eye-care-guide" element={<EyeCareGuide />} />
           <Route path="privacy" element={<PrivacyPolicy />} />
           <Route path="terms" element={<TermsOfService />} />
           <Route path="fda-compliance" element={<FdaCompliance />} />
