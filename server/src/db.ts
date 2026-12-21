@@ -41,7 +41,7 @@ db.exec(`
 
   CREATE TABLE IF NOT EXISTS orders (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL REFERENCES users(id),
+    user_id INTEGER REFERENCES users(id),
     order_number TEXT NOT NULL UNIQUE,
     status TEXT NOT NULL DEFAULT 'pending',
     payment_status TEXT NOT NULL DEFAULT 'unpaid',
@@ -69,6 +69,47 @@ db.exec(`
     product_name TEXT NOT NULL,
     price REAL NOT NULL,
     quantity INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS coupons (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT NOT NULL UNIQUE,
+    discount_percent REAL NOT NULL DEFAULT 0,
+    min_order REAL NOT NULL DEFAULT 0,
+    max_discount REAL NOT NULL DEFAULT 0,
+    active INTEGER NOT NULL DEFAULT 1,
+    expires_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users(id),
+    user_name TEXT NOT NULL,
+    rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
+    title TEXT NOT NULL DEFAULT '',
+    comment TEXT NOT NULL DEFAULT '',
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(product_id, user_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS wishlist (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(user_id, product_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS password_resets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL,
+    token TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL,
+    used INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
 `);
 
@@ -152,5 +193,22 @@ export function seedDatabase() {
       );
     }
     console.log(`Seeded ${seedProducts.length} products`);
+  }
+
+  const couponCount = (db.prepare('SELECT COUNT(*) AS c FROM coupons').get() as { c: number }).c;
+  if (couponCount === 0) {
+    const insertCoupon = db.prepare(
+      `INSERT INTO coupons (code, discount_percent, min_order, max_discount, active, expires_at)
+       VALUES (?, ?, ?, ?, ?, ?)`
+    );
+    const coupons = [
+      ['SAVE10', 10, 200, 100, 1, null],
+      ['WELCOME20', 20, 300, 150, 1, null],
+      ['EYECARE15', 15, 150, 75, 1, null],
+    ];
+    for (const c of coupons) {
+      insertCoupon.run(...c);
+    }
+    console.log(`Seeded ${coupons.length} coupons`);
   }
 }

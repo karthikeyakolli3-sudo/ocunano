@@ -9,6 +9,9 @@ import productRoutes from './routes/products.js';
 import orderRoutes from './routes/orders.js';
 import adminRoutes from './routes/admin.js';
 import contactRoutes from './routes/contact.js';
+import couponRoutes from './routes/coupons.js';
+import reviewRoutes from './routes/reviews.js';
+import wishlistRoutes from './routes/wishlist.js';
 import { emailConfigured } from './email.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,6 +35,9 @@ app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/coupons', couponRoutes);
+app.use('/api/reviews', reviewRoutes);
+app.use('/api/wishlist', wishlistRoutes);
 
 // Serve frontend build with SPA fallback
 const frontendPath = path.join(__dirname, '..', '..', 'dist');

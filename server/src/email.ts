@@ -42,22 +42,45 @@ export async function sendOrderConfirmation(to: string, orderNumber: string, tot
   }
 }
 
-export async function sendContactMessage(name: string, from: string, subject: string, message: string) {
+export async function sendContactMessage(
+  name: string,
+  email: string,
+  subject: string,
+  message: string
+) {
   const t = getTransporter();
   if (!t) return;
   const recipient = process.env.CONTACT_RECIPIENT || process.env.SMTP_USER;
   if (!recipient) return;
-  const sender = process.env.EMAIL_FROM || 'Dwaraka Medical Agencies <no-reply@dwarkamedicalagencies.com>';
+  const from = process.env.EMAIL_FROM || 'Dwaraka Medical Agencies <no-reply@dwarkamedicalagencies.com>';
   // Best-effort: a bad/missing SMTP config must never fail the contact form or crash the server.
   try {
     await t.sendMail({
-      from: sender,
+      from,
       to: recipient,
       replyTo: from,
       subject: `[Website Contact] ${subject} — from ${name}`,
-      text: `New contact form submission:\n\nName: ${name}\nEmail: ${from}\nSubject: ${subject}\n\nMessage:\n${message}`
+      text: `New contact form submission:\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`
     });
   } catch (e) {
     console.error(`[email] Failed to send contact message from ${from}:`, e instanceof Error ? e.message : e);
+  }
+}
+
+export async function sendPasswordReset(to: string, token: string, baseUrl: string) {
+  const t = getTransporter();
+  if (!t) return;
+  const from = process.env.EMAIL_FROM || 'Dwaraka Medical Agencies <no-reply@dwarkamedicalagencies.com>';
+  const resetUrl = `${baseUrl.replace(/\/$/, '')}/reset-password?token=${token}`;
+  // Best-effort: a bad/missing SMTP config must never fail the reset flow or crash the server.
+  try {
+    await t.sendMail({
+      from,
+      to,
+      subject: 'Reset your password — Dwaraka Medical Agencies',
+      text: `You requested a password reset for your Dwaraka Medical Agencies account.\n\nReset your password here: ${resetUrl}\n\nThis link expires in 1 hour. If you didn't request this, you can safely ignore this email.\n\n— Dwaraka Medical Agencies`
+    });
+  } catch (e) {
+    console.error(`[email] Failed to send password reset to ${to}:`, e instanceof Error ? e.message : e);
   }
 }

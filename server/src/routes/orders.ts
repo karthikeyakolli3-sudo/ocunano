@@ -23,17 +23,18 @@ const checkoutSchema = z.object({
     city: z.string().min(2),
     state: z.string().min(2),
     pincode: z.string().min(4)
-  })
+  }),
+  couponCode: z.string().min(1).optional()
 });
 
 // Create order + Razorpay order
-router.post('/', requireAuth, async (req, res) => {
+router.post('/', async (req, res) => {
   const parsed = checkoutSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.errors[0].message });
   }
-  const { items, shipping } = parsed.data;
-  const userId = req.user!.id;
+  const { items, shipping, couponCode } = parsed.data;
+  const userId = req.user?.id ?? null;
 
   // Validate stock & compute totals
   let subtotal = 0;
@@ -53,16 +54,29 @@ router.post('/', requireAuth, async (req, res) => {
     validated.push({ productId: product.id, quantity: item.quantity, name: product.name, price: product.price });
   }
   const total = subtotal + SHIPPING_FEE;
+  let discount = 0;
+  if (couponCode) {
+    const row = db.prepare('SELECT * FROM coupons WHERE code = ? AND active = 1').get(couponCode) as
+      | { id: number; code: string; discount_percent: number; min_order: number; max_discount: number; expires_at: string | null }
+      | undefined;
+    const now = new Date().toISOString();
+    if (!row) return res.status(400).json({ error: 'Invalid coupon code' });
+    if (row.expires_at && row.expires_at < now) return res.status(400).json({ error: 'Coupon has expired' });
+    if (subtotal < row.min_order) return res.status(400).json({ error: `Minimum order of ₹${row.min_order} required` });
+    discount = Math.round((subtotal * row.discount_percent) / 100);
+    if (row.max_discount > 0 && discount > row.max_discount) discount = row.max_discount;
+  }
+  const finalTotal = subtotal + SHIPPING_FEE - discount;
 
   // Create order record (pending, unpaid)
   const orderNumber = `DMA${Date.now()}${Math.floor(Math.random() * 90 + 10)}`;
   const insertOrder = db.prepare(
-    `INSERT INTO orders (user_id, order_number, status, payment_status, payment_method, subtotal, shipping_fee, total,
+    `INSERT INTO orders (user_id, order_number, status, payment_status, payment_method, subtotal, shipping_fee, total, discount,
       shipping_name, shipping_phone, shipping_email, shipping_address, shipping_city, shipping_state, shipping_pincode)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
   const orderResult = insertOrder.run(
-    userId, orderNumber, 'pending', 'unpaid', 'razorpay', subtotal, SHIPPING_FEE, total,
+    userId, orderNumber, 'pending', 'unpaid', 'razorpay', subtotal, SHIPPING_FEE, finalTotal, discount,
     shipping.name, shipping.phone, shipping.email, shipping.address,
     shipping.city, shipping.state, shipping.pincode
   );
@@ -84,7 +98,7 @@ router.post('/', requireAuth, async (req, res) => {
       const Razorpay = (await import('razorpay')).default;
       const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
       const rpOrder = await razorpay.orders.create({
-        amount: Math.round(total * 100),
+        amount: Math.round(finalTotal * 100),
         currency: 'INR',
         receipt: orderNumber,
         notes: { order_id: String(orderId) }
@@ -101,9 +115,9 @@ router.post('/', requireAuth, async (req, res) => {
 });
 
 // Verify payment after Razorpay success
-router.post('/:id/verify', requireAuth, (req, res) => {
+router.post('/:id/verify', (req, res) => {
   const orderId = Number(req.params.id);
-  const order = db.prepare('SELECT * FROM orders WHERE id = ? AND user_id = ?').get(orderId, req.user!.id) as
+  const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId) as
     | { id: number; razorpay_order_id: string | null }
     | undefined;
   if (!order) return res.status(404).json({ error: 'Order not found' });
@@ -145,11 +159,42 @@ router.get('/mine', requireAuth, (req, res) => {
   res.json(orders.map((o) => ({ ...o, items: itemStmt.all((o as { id: number }).id) })));
 });
 
+// Public order tracking (no auth required)
+router.get('/track/:orderNumber', (req, res) => {
+  const order = db.prepare('SELECT * FROM orders WHERE order_number = ?').get(req.params.orderNumber) as Record<string, unknown> | undefined;
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+  const items = db.prepare('SELECT * FROM order_items WHERE order_id = ?').all((order as { id: number }).id);
+  res.json({ ...order, items });
+});
+
+// My orders
+router.get('/mine', requireAuth, (req, res) => {
+  const orders = db
+    .prepare('SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC')
+    .all(req.user!.id) as Record<string, unknown>[];
+  const itemStmt = db.prepare('SELECT * FROM order_items WHERE order_id = ?');
+  res.json(orders.map((o) => ({ ...o, items: itemStmt.all((o as { id: number }).id) })));
+});
+
 // Admin: all orders
 router.get('/all', requireAuth, requireAdmin, (req, res) => {
   const orders = db.prepare('SELECT * FROM orders ORDER BY id DESC').all() as Record<string, unknown>[];
   const itemStmt = db.prepare('SELECT * FROM order_items WHERE order_id = ?');
   res.json(orders.map((o) => ({ ...o, items: itemStmt.all((o as { id: number }).id) })));
+});
+
+// Admin: update order status
+const statusSchema = z.object({ status: z.enum(['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']) });
+router.patch('/admin/:id/status', requireAuth, requireAdmin, (req, res) => {
+  const parsed = statusSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.errors[0].message });
+  }
+  const order = db.prepare('SELECT id FROM orders WHERE id = ?').get(req.params.id);
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+  db.prepare('UPDATE orders SET status = ? WHERE id = ?').run(parsed.data.status, req.params.id);
+  const updated = db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id);
+  res.json({ ok: true, order: updated });
 });
 
 export default router;

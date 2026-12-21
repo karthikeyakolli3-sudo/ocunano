@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { db } from '../db.js';
 import { signToken, requireAuth } from '../middleware/auth.js';
+import { sendContactMessage, sendPasswordReset } from '../email.js';
 
 const router = Router();
 
@@ -55,6 +56,52 @@ router.post('/login', (req, res) => {
 
 router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user });
+});
+
+// Forgot password — public, sends a reset token by email (best-effort)
+router.post('/forgot-password', (req, res) => {
+  const schema = z.object({ email: z.string().email() });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.errors[0].message });
+  }
+  const { email } = parsed.data;
+  const row = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+  if (!row) {
+    // Don't reveal whether the email exists
+    return res.json({ ok: true });
+  }
+  const userId = (row as { id: number }).id;
+  const crypto = require('crypto');
+  const token = crypto.randomBytes(32).toString('hex');
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString(); // 1 hour
+  db.prepare('INSERT INTO password_resets (user_id, token, expires_at) VALUES (?, ?, ?)').run(userId, token, expiresAt);
+  const baseUrl = process.env.BASE_URL || (process.env.RENDER_EXTERNAL_URL ? `https://${process.env.RENDER_EXTERNAL_URL}` : 'http://localhost:4000');
+  sendPasswordReset(email, token, baseUrl).catch(() => {});
+  res.json({ ok: true });
+});
+
+// Reset password — public, requires valid token
+router.post('/reset-password', (req, res) => {
+  const schema = z.object({
+    token: z.string().min(1),
+    password: z.string().min(6)
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.errors[0].message });
+  }
+  const { token, password } = parsed.data;
+  const row = db.prepare('SELECT * FROM password_resets WHERE token = ? AND used = 0 AND expires_at > datetime("now")').get(token) as
+    | { id: number; user_id: number; used: number }
+    | undefined;
+  if (!row) {
+    return res.status(400).json({ error: 'Invalid or expired reset token' });
+  }
+  const hash = bcrypt.hashSync(password, 10);
+  db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hash, row.user_id);
+  db.prepare('UPDATE password_resets SET used = 1 WHERE id = ?').run(row.id);
+  res.json({ ok: true });
 });
 
 export default router;

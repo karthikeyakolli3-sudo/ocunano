@@ -21,6 +21,8 @@ type Customer = {
   order_count: number; total_spent: number; created_at: string;
 };
 
+const ORDER_STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+
 type ProductForm = {
   id?: number;
   name: string; category: string; description: string;
@@ -46,6 +48,7 @@ export function Admin() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState<ProductForm>(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [updatingId, setUpdatingId] = useState<number | null>(null);
 
   const load = async () => {
     setLoading(true);
@@ -111,6 +114,18 @@ export function Admin() {
     if (!window.confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
     await api.products.remove(p.id);
     await load();
+  };
+
+  const updateOrderStatus = async (o: Order, status: string) => {
+    setUpdatingId(o.id);
+    try {
+      await api.admin.updateOrderStatus(o.id, status);
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Failed to update order status');
+    } finally {
+      setUpdatingId(null);
+    }
   };
 
   const inputCls = "w-full bg-slate-800/50 border border-slate-700/80 rounded-xl px-4 py-2.5 text-brand-sage placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors text-sm";
@@ -226,11 +241,25 @@ export function Admin() {
                         {new Date(o.created_at).toLocaleString()} · {o.shipping_name} · {o.shipping_email}
                       </div>
                     </div>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
                         o.payment_status === 'paid' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'
                       }`}>{o.payment_status}</span>
                       <span className="font-bold">{fmt(o.total)}</span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Status</span>
+                        <select
+                          value={o.status}
+                          disabled={updatingId === o.id}
+                          onChange={(e) => updateOrderStatus(o, e.target.value)}
+                          className="bg-slate-800 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-brand-sage focus:outline-none focus:border-brand-blue transition-colors disabled:opacity-50"
+                        >
+                          {ORDER_STATUSES.map((s) => (
+                            <option key={s} value={s}>{s}</option>
+                          ))}
+                        </select>
+                        {updatingId === o.id && <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-blue" />}
+                      </div>
                     </div>
                   </div>
                   <div className="mt-3 space-y-1 text-sm text-slate-400">

@@ -10,6 +10,52 @@ export type User = {
   role: string;
 };
 
+export type Coupon = {
+  id: number;
+  code: string;
+  discount_percent: number;
+  min_order_amount: number;
+  active: boolean;
+  max_uses: number;
+  used_count: number;
+  expires_at: string | null;
+  created_at: string;
+};
+
+export type Review = {
+  id: number;
+  product_id: number;
+  user_id: number;
+  user_name: string;
+  rating: number;
+  comment: string;
+  active: boolean;
+  created_at: string;
+};
+
+export type WishlistItem = {
+  id: number;
+  product_id: number;
+  created_at: string;
+  name: string;
+  slug: string;
+  price: number;
+  mrp: number;
+  stock: number;
+  image_url: string;
+  discount_percent: number;
+  active: boolean;
+};
+
+export type OrderTracking = {
+  order_number: string;
+  status: string;
+  payment_status: string;
+  total: number;
+  created_at: string;
+  items: OrderItem[];
+};
+
 export type Product = {
   id: number;
   name: string;
@@ -78,7 +124,10 @@ export const api = {
       request<{ token: string; user: User }>('/auth/register', { method: 'POST', body: JSON.stringify(body) }),
     login: (body: { email: string; password: string }) =>
       request<{ token: string; user: User }>('/auth/login', { method: 'POST', body: JSON.stringify(body) }),
-    me: () => request<{ user: User }>('/auth/me')
+    me: () => request<{ user: User }>('/auth/me'),
+    forgotPassword: (email: string) => request<{ ok: boolean }>('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
+    resetPassword: (body: { token: string; password: string }) =>
+      request<{ ok: boolean }>('/auth/reset-password', { method: 'POST', body: JSON.stringify(body) })
   },
   products: {
     list: () => request<Product[]>('/products'),
@@ -97,18 +146,43 @@ export const api = {
         name: string; phone: string; email: string; address: string;
         city: string; state: string; pincode: string;
       };
+      couponCode?: string;
     }) => request<{ order: Order; razorpay: { orderId: string; keyId: string } | null }>('/orders', {
       method: 'POST',
       body: JSON.stringify(body)
     }),
     verify: (id: number, body: { paymentId?: string; razorpayOrderId?: string }) =>
       request<{ ok: boolean }>(`/orders/${id}/verify`, { method: 'POST', body: JSON.stringify(body) }),
-    mine: () => request<Order[]>('/orders/mine')
+    mine: () => request<Order[]>('/orders/mine'),
+    track: (orderNumber: string) => request<OrderTracking>(`/orders/track/${orderNumber}`)
   },
   admin: {
     stats: () => request<{ customers: number; orders: number; revenue: number; products: number; lowStock: number }>('/admin/stats'),
     customers: () => request<Record<string, unknown>[]>('/admin/customers'),
-    orders: () => request<Order[]>('/orders/all')
+    orders: () => request<Order[]>('/orders/all'),
+    updateOrderStatus: (id: number, status: string) =>
+      request<{ ok: boolean }>(`/orders/admin/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) })
+  },
+  coupons: {
+    list: () => request<Coupon[]>('/coupons'),
+    apply: (body: { code: string; orderAmount: number }) =>
+      request<{ ok: boolean; discount_percent: number; discount_amount: number; final_amount: number }>('/coupons/apply', {
+        method: 'POST',
+        body: JSON.stringify(body)
+      })
+  },
+  reviews: {
+    list: (productId: number) => request<Review[]>(`/reviews/products/${productId}`),
+    summary: (productId: number) =>
+      request<{ averageRating: number; count: number }>(`/reviews/products/${productId}/summary`),
+    create: (body: { productId: number; rating: number; comment: string }) =>
+      request<{ ok: boolean }>('/reviews', { method: 'POST', body: JSON.stringify(body) })
+  },
+  wishlist: {
+    list: () => request<WishlistItem[]>('/wishlist'),
+    add: (productId: number) => request<{ ok: boolean }>('/wishlist', { method: 'POST', body: JSON.stringify({ productId }) }),
+    remove: (productId: number) => request<{ ok: boolean }>(`/wishlist/${productId}`, { method: 'DELETE' }),
+    check: (productId: number) => request<{ inWishlist: boolean }>(`/wishlist/check/${productId}`)
   },
   contact: {
     send: (body: { name: string; email: string; subject: string; message: string }) =>

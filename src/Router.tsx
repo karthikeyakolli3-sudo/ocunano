@@ -11,6 +11,12 @@ import { PrivacyPolicy, TermsOfService, FdaCompliance } from './pages/Legal';
 import { Cart } from './pages/Cart';
 import { Checkout, OrderSuccess } from './pages/Checkout';
 import { Admin } from './pages/Admin';
+import { Account } from './pages/Account';
+import { ForgotPassword } from './pages/ForgotPassword';
+import { ResetPassword } from './pages/ResetPassword';
+import { ReviewsPage } from './pages/ReviewsPage';
+import { WishlistPage } from './pages/WishlistPage';
+import { OrderTracking } from './pages/OrderTracking';
 
 export default function Router() {
   return (
@@ -30,6 +36,12 @@ export default function Router() {
           <Route path="checkout" element={<Checkout />} />
           <Route path="order-success/:id" element={<OrderSuccess />} />
           <Route path="admin" element={<Admin />} />
+          <Route path="account" element={<Account />} />
+          <Route path="forgot-password" element={<ForgotPassword />} />
+          <Route path="reset-password" element={<ResetPassword />} />
+          <Route path="reviews" element={<ReviewsPage />} />
+          <Route path="wishlist" element={<WishlistPage />} />
+          <Route path="order-tracking" element={<OrderTracking />} />
         </Route>
       </Routes>
     </BrowserRouter>

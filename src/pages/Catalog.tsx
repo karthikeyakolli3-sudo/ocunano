@@ -13,6 +13,9 @@ export function Catalog() {
   const { setIsAuthOpen } = useOutletContext<{ setIsAuthOpen: (open: boolean) => void }>();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('');
+  const [stockFilter, setStockFilter] = useState<'all' | 'in-stock' | 'out-of-stock'>('all');
 
   useEffect(() => {
     api.products.list()
@@ -21,6 +24,19 @@ export function Catalog() {
       .finally(() => setLoading(false));
   }, []);
 
+  const categories = Array.from(new Set(products.map(p => p.category)));
+
+  const filtered = products.filter((p) => {
+    const matchSearch = p.name.toLowerCase().includes(search.toLowerCase())
+      || p.description.toLowerCase().includes(search.toLowerCase())
+      || p.category.toLowerCase().includes(search.toLowerCase());
+    const matchCategory = !category || p.category === category;
+    const matchStock = stockFilter === 'all'
+      || (stockFilter === 'in-stock' && p.stock > 0)
+      || (stockFilter === 'out-of-stock' && p.stock <= 0);
+    return matchSearch && matchCategory && matchStock;
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-6 py-16 space-y-16">
       <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -28,15 +44,56 @@ export function Catalog() {
         <p className="text-slate-500 text-lg">Browse our patented ophthalmic formulations. Sign in to purchase or request clinical sample kits.</p>
       </div>
 
+      <div className="max-w-4xl mx-auto">
+        <div className="relative">
+          <input
+            type="text"
+            placeholder="Search products by name, category..."
+            className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700/80 text-brand-sage placeholder-slate-500 focus:outline-none focus:border-brand-blue transition-colors"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+        <div className="flex flex-wrap gap-2 mt-6">
+          <button
+            onClick={() => { setCategory(''); setStockFilter('all'); }}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${!category && stockFilter === 'all' ? 'bg-brand-blue text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80'}`}
+          >
+            All
+          </button>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => { setCategory(cat); setStockFilter('all'); }}
+              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${category === cat ? 'bg-brand-blue text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80'}`}
+            >
+              {cat}
+            </button>
+          ))}
+          <button
+            onClick={() => setStockFilter('in-stock')}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${stockFilter === 'in-stock' ? 'bg-brand-blue text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80'}`}
+          >
+            In Stock
+          </button>
+          <button
+            onClick={() => setStockFilter('out-of-stock')}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${stockFilter === 'out-of-stock' ? 'bg-brand-blue text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/80'}`}
+          >
+            Out of Stock
+          </button>
+        </div>
+      </div>
+
       {loading ? (
         <div className="flex justify-center py-16">
           <Loader2 className="w-8 h-8 text-brand-blue animate-spin" />
         </div>
-      ) : products.length === 0 ? (
-        <p className="text-center text-slate-500">No products available yet. Check back soon.</p>
+      ) : filtered.length === 0 ? (
+        <p className="text-center text-slate-500">No products match your search.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {products.map((item, i) => {
+          {filtered.map((item, i) => {
             return (
               <Reveal key={item.id} delay={(i % 2) * 0.08}>
               <div className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between hover:border-brand-blue/50 transition-all h-full">

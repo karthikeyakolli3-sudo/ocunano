@@ -144,6 +144,12 @@ export function ProductDetail() {
             </button>
           </div>
 
+          <Link
+            to={`/reviews?productId=${product.id}`}
+            className="w-full py-3 rounded-xl border border-slate-700/80 text-slate-300 hover:border-brand-blue hover:text-brand-cyan transition-colors font-medium text-sm flex items-center justify-center gap-2"
+          >
+            View Product Reviews
+          </Link>
           <p className="text-xs text-slate-500 text-center">
             Secure payment • Cash on delivery available
           </p>
