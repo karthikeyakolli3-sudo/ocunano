@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { Loader2, ArrowRight, ShoppingBag, Mail, RefreshCw } from 'lucide-react';
+import { Loader2, ArrowRight, ShoppingBag, Mail, RefreshCw, MessageCircle } from 'lucide-react';
 import { ProductBottle } from '../components/ProductBottle';
 import { Reveal } from '../components/Reveal';
 import { useStore } from '../lib/store';
@@ -53,6 +53,12 @@ export function ProductDetail() {
     }
     addToCart(product.id, product.name, product.price);
     navigate('/checkout');
+  };
+
+  const handleBulkEnquiry = () => {
+    if (!product) return;
+    const msg = `Hi, I'd like a bulk/wholesale quote for:\n\n• ${product.name}\n• Category: ${product.category}\n• MRP: ${formatPrice(product.mrp)}\n\nPlease share wholesale pricing and minimum order quantity.`;
+    window.open(`https://wa.me/919703731199?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
   if (loading) {
@@ -143,6 +149,14 @@ export function ProductDetail() {
               Order Now <ArrowRight className="w-5 h-5" />
             </button>
           </div>
+
+          <button
+            onClick={handleBulkEnquiry}
+            className="w-full py-4 rounded-xl border-2 border-brand-cyan/50 text-brand-cyan hover:bg-brand-cyan hover:text-slate-900 transition-colors font-semibold flex items-center justify-center gap-2"
+          >
+            <MessageCircle className="w-5 h-5" />
+            Bulk / Wholesale Enquiry
+          </button>
 
           <Link
             to={`/reviews?productId=${product.id}`}
